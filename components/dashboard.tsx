@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlarmClock,
   CalendarPlus,
@@ -16,12 +18,15 @@ import { SessionStatusBadge } from "@/components/status";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { allStudents, sessions } from "@/data/mock";
-
-const today = sessions.filter((session) => session.date === "2026-05-27");
-const upcoming = sessions.filter((session) => session.date >= "2026-05-27").slice(0, 5);
+import { useMentorStore } from "@/hooks/use-mentor-store";
 
 export function Dashboard() {
+  const students = useMentorStore((state) => state.students);
+  const storeSessions = useMentorStore((state) => state.sessions);
+  const updateSessionStatus = useMentorStore((state) => state.updateSessionStatus);
+  const todayDate = new Date().toISOString().slice(0, 10);
+  const today = storeSessions.filter((session) => session.date === todayDate || session.date === "2026-05-27");
+  const upcoming = storeSessions.filter((session) => session.date >= todayDate || session.date >= "2026-05-27").slice(0, 5);
   const actions: Array<[LucideIcon, string]> = [
     [UserPlus, "Add student"],
     [CalendarPlus, "New session"],
@@ -32,8 +37,8 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-        <MetricCard title="Active students" value="27" change="+4 this month" icon={Users} />
-        <MetricCard title="Sessions today" value="10" change="3 high-priority" icon={AlarmClock} tone="blue" />
+        <MetricCard title="Active students" value={String(students.filter((student) => student.status === "active").length)} change={`${students.length} total profiles`} icon={Users} />
+        <MetricCard title="Sessions today" value={String(today.length)} change="Local changes save instantly" icon={AlarmClock} tone="blue" />
         <MetricCard title="Attendance rate" value="88%" change="+6% vs last week" icon={CheckCircle2} tone="green" />
         <MetricCard title="Cancellations" value="5" change="This week" icon={TrendingDown} tone="amber" />
         <MetricCard title="Avg. progress" value="76%" change="+3 point trend" icon={TrendingUp} tone="green" />
@@ -62,9 +67,9 @@ export function Dashboard() {
                   <p className="mt-1 text-sm text-muted-foreground">{session.type}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="secondary" size="sm">Present</Button>
-                  <Button variant="secondary" size="sm">Absent</Button>
-                  <Button variant="ghost" size="sm">Reschedule</Button>
+                  <Button variant="secondary" size="sm" onClick={() => updateSessionStatus(session.id, "present")}>Present</Button>
+                  <Button variant="secondary" size="sm" onClick={() => updateSessionStatus(session.id, "absent")}>Absent</Button>
+                  <Button variant="ghost" size="sm" onClick={() => updateSessionStatus(session.id, "rescheduled")}>Reschedule</Button>
                 </div>
               </div>
             ))}
@@ -77,7 +82,7 @@ export function Dashboard() {
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
             {actions.map(([Icon, label]) => (
-              <Button key={String(label)} variant="secondary" className="justify-start">
+              <Button key={label} variant="secondary" className="justify-start">
                 <Icon size={17} /> {label}
               </Button>
             ))}
@@ -155,8 +160,3 @@ export function Dashboard() {
     </div>
   );
 }
-
-export const dashboardStats = {
-  students: allStudents.length,
-  sessionsToday: today.length
-};

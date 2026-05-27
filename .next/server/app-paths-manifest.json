@@ -1,0 +1,15 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/(auth)/reset-password/page": "app/(auth)/reset-password/page.js",
+  "/(auth)/signup/page": "app/(auth)/signup/page.js",
+  "/(app)/analytics/page": "app/(app)/analytics/page.js",
+  "/(app)/notifications/page": "app/(app)/notifications/page.js",
+  "/(app)/calendar/page": "app/(app)/calendar/page.js",
+  "/(app)/attendance/page": "app/(app)/attendance/page.js",
+  "/(app)/settings/page": "app/(app)/settings/page.js",
+  "/(app)/students/page": "app/(app)/students/page.js",
+  "/(app)/students/[id]/page": "app/(app)/students/[id]/page.js",
+  "/(app)/study-plans/page": "app/(app)/study-plans/page.js",
+  "/(app)/page": "app/(app)/page.js"
+}

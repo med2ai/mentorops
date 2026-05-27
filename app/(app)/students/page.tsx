@@ -1,6 +1,5 @@
-import { UserPlus } from "lucide-react";
+import { AddStudentForm } from "@/components/add-student-form";
 import { StudentsTable } from "@/components/students-table";
-import { Button } from "@/components/ui/button";
 
 export default function StudentsPage() {
   return (
@@ -10,8 +9,8 @@ export default function StudentsPage() {
           <h2 className="font-heading text-2xl font-semibold">Student Management</h2>
           <p className="text-sm text-muted-foreground">Search, filter, track and open full academic profiles.</p>
         </div>
-        <Button><UserPlus size={17} /> Add student</Button>
       </div>
+      <AddStudentForm />
       <StudentsTable />
     </div>
   );

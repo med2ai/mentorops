@@ -1,11 +1,16 @@
+"use client";
+
 import { Check, X } from "lucide-react";
 import { AttendanceChart, CancellationPieChart } from "@/components/charts";
 import { SessionStatusBadge } from "@/components/status";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { sessions } from "@/data/mock";
+import { useMentorStore } from "@/hooks/use-mentor-store";
 
 export default function AttendancePage() {
+  const sessions = useMentorStore((state) => state.sessions);
+  const updateSessionStatus = useMentorStore((state) => state.updateSessionStatus);
+
   return (
     <div className="space-y-6">
       <div>
@@ -23,9 +28,9 @@ export default function AttendancePage() {
                   <p className="text-sm text-muted-foreground">{session.date} · {session.start} · {session.type}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Button size="sm" variant="secondary"><Check size={15} /> Present</Button>
-                  <Button size="sm" variant="secondary"><X size={15} /> Absent</Button>
-                  <Button size="sm" variant="ghost">Cancel</Button>
+                  <Button size="sm" variant="secondary" onClick={() => updateSessionStatus(session.id, "present")}><Check size={15} /> Present</Button>
+                  <Button size="sm" variant="secondary" onClick={() => updateSessionStatus(session.id, "absent")}><X size={15} /> Absent</Button>
+                  <Button size="sm" variant="ghost" onClick={() => updateSessionStatus(session.id, "canceled_student")}>Cancel</Button>
                 </div>
               </div>
             ))}

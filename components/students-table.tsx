@@ -8,20 +8,21 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { allStudents } from "@/data/mock";
+import { useMentorStore } from "@/hooks/use-mentor-store";
 
 export function StudentsTable() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"name" | "progress" | "attendance">("progress");
+  const students = useMentorStore((state) => state.students);
 
   const filtered = useMemo(() => {
-    return allStudents
+    return students
       .filter((student) => `${student.name} ${student.major} ${student.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase()))
       .sort((a, b) => {
         if (sort === "name") return a.name.localeCompare(b.name);
         return b[sort] - a[sort];
       });
-  }, [query, sort]);
+  }, [query, sort, students]);
 
   return (
     <Card>

@@ -1,15 +1,20 @@
+"use client";
+
 import { Fragment } from "react";
-import { CalendarPlus, GripVertical } from "lucide-react";
+import { GripVertical } from "lucide-react";
+import { AddSessionForm } from "@/components/add-session-form";
 import { SessionStatusBadge } from "@/components/status";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { sessions } from "@/data/mock";
+import { useMentorStore } from "@/hooks/use-mentor-store";
 
 const hours = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
 const days = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu"];
 
 export default function CalendarPage() {
+  const sessions = useMentorStore((state) => state.sessions);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -21,9 +26,9 @@ export default function CalendarPage() {
           <Button variant="secondary">Day</Button>
           <Button>Week</Button>
           <Button variant="secondary">Month</Button>
-          <Button><CalendarPlus size={17} /> New session</Button>
         </div>
       </div>
+      <AddSessionForm />
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
