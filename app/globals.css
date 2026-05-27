@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 180 20% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 182 83% 22%;
+  --primary-foreground: 180 20% 98%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 174 41% 94%;
+  --accent-foreground: 182 83% 18%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 182 83% 22%;
+  --font-heading: "IBM Plex Sans";
+  --font-body: "Inter";
+}
+
+.dark {
+  --background: 222 47% 8%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+  --primary: 178 66% 42%;
+  --primary-foreground: 222 47% 8%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 72%;
+  --accent: 180 30% 16%;
+  --accent-foreground: 178 66% 82%;
+  --border: 217 33% 18%;
+  --input: 217 33% 18%;
+  --ring: 178 66% 42%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 34rem),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-body), Inter, Vazirmatn, sans-serif;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] body {
+  font-family: Vazirmatn, Inter, sans-serif;
+}
+
+.focus-ring {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
